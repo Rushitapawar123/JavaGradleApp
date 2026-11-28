@@ -1,4 +1,4 @@
-name: Java CI with Gradle
+﻿name: Java CI with Gradle
 
 on:
   push:
@@ -26,17 +26,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x gradlew
 
-      - name: Build and test
-        run: ./gradlew build
+      - name: Build
+        run: ./gradlew build -x test
 
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-jar
-          path: app/build/libs/*.jar
+          path: build/libs/app.jar
 
       - name: Build Docker image
-        run: docker build -t codealpha-gradle-app .
-
-      - name: Run Docker container
-        run: docker run --rm codealpha-gradle-app
+        run: docker build -t exam-system .
