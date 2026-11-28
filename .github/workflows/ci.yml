@@ -34,3 +34,9 @@ jobs:
         with:
           name: app-jar
           path: app/build/libs/*.jar
+
+      - name: Build Docker image
+        run: docker build -t codealpha-gradle-app .
+
+      - name: Run Docker container
+        run: docker run --rm codealpha-gradle-app
